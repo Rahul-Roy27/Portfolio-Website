@@ -1,5 +1,36 @@
 export const projectsData = [
   {
+    id: 'portfolio-ai-chatbot',
+    title: 'AI Portfolio Chatbot',
+    filename: 'ai_chatbot.jsx',
+    category: 'AI/ML',
+    tagline: 'Interactive LLM assistant embedded in portfolio',
+    description: `A personal AI assistant integrated directly into this portfolio website. 
+Powered by the Google Gemini API, it uses a custom system prompt to act as my 
+digital representative, answering visitor questions about my skills, projects, and background.`,
+    tech: ['React', 'JavaScript', 'Google Gemini API', 'Tailwind CSS', 'Prompt Engineering'],
+    highlights: [
+      'Real-time conversational AI integration',
+      'Custom prompt engineering for persona matching',
+      'Modern glass-morphic floating chat UI',
+      'Client-side API communication',
+    ],
+    github: 'https://github.com/Rahul-Roy27/Portfolio-Website',
+    demo: null,
+    color: '#10b981', // emerald-500
+    architectureNodes: [
+      { id: 'user', label: 'Visitor', x: 10, y: 50, type: 'input' },
+      { id: 'ui', label: 'Chat UI', x: 35, y: 50, type: 'process' },
+      { id: 'prompt', label: 'System Prompt', x: 60, y: 25, type: 'process' },
+      { id: 'gemini', label: 'Gemini API', x: 60, y: 75, type: 'ai' },
+      { id: 'response', label: 'AI Response', x: 85, y: 50, type: 'output' },
+    ],
+    architectureEdges: [
+      ['user', 'ui'], ['ui', 'prompt'], ['ui', 'gemini'],
+      ['prompt', 'gemini'], ['gemini', 'response']
+    ],
+  },
+  {
     id: 'ai-research-assistant',
     title: 'AI Research Assistant',
     filename: 'ai_research_assistant.py',

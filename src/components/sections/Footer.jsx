@@ -2,13 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { Clock, MapPin } from 'lucide-react';
 
 const Footer = () => {
-  const [utcTime, setUtcTime] = useState('');
+  const [timeStr, setTimeStr] = useState('');
   const [uptime, setUptime] = useState(0);
 
   useEffect(() => {
     const start = Date.now();
     const tick = () => {
-      setUtcTime(new Date().toUTCString().slice(0, 25));
+      const now = new Date();
+      const datePart = now.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      const timePart = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' });
+      setTimeStr(`${datePart} ${timePart} IST`);
       setUptime(Math.floor((Date.now() - start) / 1000));
     };
     tick();
@@ -47,7 +50,7 @@ const Footer = () => {
         }}>
           <span><span className="status-dot" style={{ width: 6, height: 6 }} /> ONLINE</span>
           <span>⏱ UPTIME: {uptime}s</span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Clock size={11} /> {utcTime}</span>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Clock size={11} /> {timeStr}</span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><MapPin size={11} /> India</span>
         </div>
 

@@ -26,12 +26,12 @@ const Navbar = () => {
   const [scrolled, setScrolled]         = useState(false);
   const [themeOpen, setThemeOpen]       = useState(false);
   const [mobileOpen, setMobileOpen]     = useState(false);
-  const [utcTime, setUtcTime]           = useState('');
+  const [timeStr, setTimeStr]           = useState('');
 
   useEffect(() => {
     const tick = () => {
       const now = new Date();
-      setUtcTime(now.toUTCString().slice(17, 25) + ' UTC');
+      setTimeStr(now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata' }) + ' IST');
     };
     tick();
     const id = setInterval(tick, 1000);
@@ -122,7 +122,7 @@ const Navbar = () => {
           color: 'var(--color-text-dim)',
           marginRight: 16,
           display: window.innerWidth > 900 ? 'block' : 'none',
-        }}>{utcTime}</span>
+        }}>{timeStr}</span>
 
         {/* Controls */}
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

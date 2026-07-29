@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/navigation/Navbar';
 import { useTheme } from './context/ThemeContext';
 import Hero from './components/sections/Hero';
@@ -13,8 +13,11 @@ import ScanlineOverlay from './components/background/ScanlineOverlay';
 import FloatingOrbs from './components/background/FloatingOrbs';
 import CliModal from './components/cli/CliModal';
 import { useScrollReveal, useScrollProgress } from './hooks/useScrollAnimations';
+import FloatingChatbot from './components/ai/FloatingChatbot';
+import BootSequence from './components/common/BootSequence';
 
 function App() {
+  const [bootComplete, setBootComplete] = useState(false);
   // Ensure page starts at top on refresh
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -27,6 +30,8 @@ function App() {
   useScrollProgress();
   return (
     <>
+      {!bootComplete && <BootSequence onComplete={() => setBootComplete(true)} />}
+
       {/* Glowing scroll progress bar */}
       <div className="scroll-progress-bar" />
       {/* Moving scan line */}
@@ -60,6 +65,9 @@ function App() {
 
       {/* CLI Terminal Overlay */}
       <CliModal />
+
+      {/* AI Portfolio Chatbot */}
+      <FloatingChatbot />
     </>
   );
 }
