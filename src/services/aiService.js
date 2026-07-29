@@ -31,28 +31,18 @@ export const getAiResponse = async (userMessage, chatHistory = []) => {
   }
 
   try {
-    // Format history for Gemini API
-    const formattedHistory = chatHistory.map(msg => ({
+    // The Gemini API requires the conversation to start with a 'user' role and alternate strictly.
+    // We must filter out the initial static greeting to prevent starting with a 'model' role.
+    const validHistory = chatHistory.filter((msg, index) => 
+      !(index === 0 && msg.role === 'model' && msg.text.includes("Hi! I'm Rahul's"))
+    );
+
+    const formattedHistory = validHistory.map(msg => ({
       role: msg.role === 'user' ? 'user' : 'model',
       parts: [{ text: msg.text }]
     }));
-
-    // Start a chat session
-    const chat = ai.chats.create({
-      model: 'gemini-2.5-flash',
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-        temperature: 0.7,
-      }
-    });
-
-    // We must send the history one by one to build the chat state (GenAI SDK approach)
-    // Actually, for simplicity and statelessness in the SDK, we can just send the whole conversation as contents
-    // Let's use generateContent for simpler state management
     
     const contents = [
-      { role: 'user', parts: [{ text: "System Instruction: " + SYSTEM_PROMPT }] },
-      { role: 'model', parts: [{ text: "Understood. I will act as Rahul's AI assistant." }]},
       ...formattedHistory,
       { role: 'user', parts: [{ text: userMessage }] }
     ];
@@ -61,6 +51,7 @@ export const getAiResponse = async (userMessage, chatHistory = []) => {
       model: 'gemini-2.5-flash',
       contents: contents,
       config: {
+        systemInstruction: SYSTEM_PROMPT,
         temperature: 0.7,
       }
     });

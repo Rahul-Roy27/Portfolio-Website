@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, Bot, User, Loader2, Maximize2, Minimize2 } from 'lucide-react';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 import { getAiResponse } from '../../services/aiService';
 
 const robotStyles = `
@@ -104,6 +106,40 @@ const robotStyles = `
     0%, 95%, 98% { transform: scaleY(1); }
     96%, 97% { transform: scaleY(0.1); }
   }
+
+  .markdown-body {
+    line-height: 1.5;
+  }
+  .markdown-body p {
+    margin-bottom: 0.75rem;
+  }
+  .markdown-body p:last-child {
+    margin-bottom: 0;
+  }
+  .markdown-body ul {
+    margin-left: 1.25rem;
+    margin-bottom: 0.75rem;
+    list-style-type: disc;
+  }
+  .markdown-body ol {
+    margin-left: 1.25rem;
+    margin-bottom: 0.75rem;
+    list-style-type: decimal;
+  }
+  .markdown-body li {
+    margin-bottom: 0.25rem;
+  }
+  .markdown-body strong {
+    color: var(--color-primary-glow);
+    font-weight: 700;
+  }
+  .markdown-body code {
+    background: rgba(255,255,255,0.1);
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
 `;
 
 const AnimatedBotIcon = ({ state = 'idle', size = 24 }) => (
@@ -141,7 +177,10 @@ const TypewriterText = ({ text, isTyping }) => {
     return () => clearInterval(intervalId);
   }, [text, isTyping]);
 
-  return <span>{displayedText}</span>;
+  const rawHtml = marked.parse(displayedText);
+  const cleanHtml = DOMPurify.sanitize(rawHtml);
+
+  return <div className="markdown-body" dangerouslySetInnerHTML={{ __html: cleanHtml }} />;
 };
 
 const FloatingChatbot = () => {
@@ -266,7 +305,11 @@ const FloatingChatbot = () => {
                   border: msg.role === 'model' ? '1px solid var(--color-border)' : 'none',
                   whiteSpace: 'pre-wrap', wordBreak: 'break-word'
                 }}>
-                  {msg.role === 'model' ? <TypewriterText text={msg.text} isTyping={msg.isTyping} /> : msg.text}
+                  {msg.role === 'model' ? (
+                    <TypewriterText text={msg.text} isTyping={msg.isTyping} />
+                  ) : (
+                    msg.text
+                  )}
                 </div>
               </div>
             ))}
